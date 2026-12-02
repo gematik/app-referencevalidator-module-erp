@@ -66,10 +66,12 @@ public final class ValidatorSetup {
     final List<String> packagesToLoad =
         new ArrayList<>(contextConfiguration.fhirRelease().packages());
     packagesToLoad.addAll(
-        validationPackageSelector.getPackagesForResource(
-            resource,
-            contextConfiguration.fhirRelease(),
-            ValidationOptions.defaultConfiguration()));
+        validationPackageSelector
+            .selectForResource(
+                resource,
+                contextConfiguration.fhirRelease(),
+                ValidationOptions.defaultConfiguration())
+            .packages());
     // Translate all the tgz coordinate packages into remote ones (they are already in cache)
     return packagesToLoad.stream()
         .map(s ->
@@ -88,10 +90,12 @@ public final class ValidatorSetup {
     final List<String> packagesToLoad =
         new ArrayList<>(contextConfiguration.fhirRelease().packages());
     packagesToLoad.addAll(
-        validationPackageSelector.getPackagesForResource(
-            createResource(resource),
-            contextConfiguration.fhirRelease(),
-            ValidationOptions.defaultConfiguration()));
+        validationPackageSelector
+            .selectForResource(
+                createResource(resource),
+                contextConfiguration.fhirRelease(),
+                ValidationOptions.defaultConfiguration())
+            .packages());
     // Translate all the tgz coordinate packages into remote ones (they are already in cache)
     return packagesToLoad.stream()
         .map(s ->
