@@ -81,6 +81,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.0.2:
     packages:
@@ -89,6 +90,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.0.2-4-2022:
     packages:
@@ -97,6 +99,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.0.2-7-2022:
     packages:
@@ -105,6 +108,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.0.2-4-2023:
     packages:
@@ -113,6 +117,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.0.2-7-2023:
     packages:
@@ -121,6 +126,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.1.1:
     packages:
@@ -129,6 +135,7 @@ packageGroups:
       - "de.basisprofil.r4-1.3.2.tgz"
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.1.2:
     packages:
@@ -137,6 +144,7 @@ packageGroups:
       - "de.basisprofil.r4-1.3.2.tgz"
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.1.2-7-2024:
     packages:
@@ -145,6 +153,7 @@ packageGroups:
       - "de.basisprofil.r4-1.3.2.tgz"
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.1.2-10-2024:
     packages:
@@ -153,6 +162,7 @@ packageGroups:
       - "de.basisprofil.r4-1.3.2.tgz"
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.1.2-4-2025:
     packages:
@@ -161,6 +171,7 @@ packageGroups:
       - "de.basisprofil.r4-1.3.2.tgz"
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.3.2:
     packages:
@@ -242,6 +253,7 @@ packageGroups:
       - "de.basisprofil.r4-1.3.2.tgz"
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.itv.evdga.1.2.1:
     packages:
@@ -270,6 +282,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.1.1:
     packages:
@@ -279,6 +292,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.1.1-4-2022:
     packages:
@@ -288,6 +302,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.1.1-7-2022:
     packages:
@@ -297,6 +312,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.1.1-4-2023:
     packages:
@@ -306,6 +322,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.2.2:
     packages:
@@ -319,6 +336,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.2.2-1-2024:
     packages:
@@ -328,6 +346,7 @@ packageGroups:
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.2.2-7-2024:
     packages:
@@ -337,6 +356,7 @@ packageGroups:
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.2.2-10-2024:
     packages:
@@ -346,6 +366,7 @@ packageGroups:
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.2.2-4-2025:
     packages:
@@ -355,6 +376,7 @@ packageGroups:
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.3.1:
     packages:
@@ -364,6 +386,7 @@ packageGroups:
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.3.1-4-2025:
     packages:
@@ -373,6 +396,7 @@ packageGroups:
       - "kbv.ita.for-1.1.0.tgz"
       - "kbv.basis-1.3.0.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.4.3:
     packages:
@@ -485,6 +509,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.gkvsv.erezeptabrechnungsdaten.1.0.6:
     packages:
@@ -496,6 +521,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.gkvsv.erezeptabrechnungsdaten.1.1.0:
     packages:
@@ -507,6 +533,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.gkvsv.erezeptabrechnungsdaten.1.1.0-4-2022:
     packages:
@@ -518,6 +545,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.gkvsv.erezeptabrechnungsdaten.1.2.0:
     packages:
@@ -529,6 +557,7 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.gkvsv.erezeptabrechnungsdaten.1.2.0-4-2023:
     packages:
@@ -540,30 +569,37 @@ packageGroups:
       - "kbv.ita.for-1.0.3.tgz"
       - "kbv.basis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.gkvsv.erezeptabrechnungsdaten.1.3.0:
     packages:
       - "de.gkvsv.erezeptabrechnungsdaten-1.3.0.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.gkvsv.erezeptabrechnungsdaten.1.3.4:
     packages:
       - "de.gkvsv.erezeptabrechnungsdaten-1.3.4.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+      - "hl7.terminology.r4#7.1.0"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.gkvsv.erezeptabrechnungsdaten.1.4.2:
     packages:
       - "de.gkvsv.erezeptabrechnungsdaten-1.4.2.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.4.0.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+      - "hl7.terminology.r4#7.1.0"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.gkvsv.erezeptabrechnungsdaten.1.5.1:
     packages:
       - "de.gkvsv.erezeptabrechnungsdaten-1.5.1.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.5.0.tgz"
       - "de.basisprofil.r4-1.5.2.tgz"
+      - "hl7.terminology.r4#7.1.0"
     messageTransformations: ["meta_profile_slice_to_error"]
 
   de.gkvsv.erezeptabrechnungsdaten.1.5.4:
@@ -571,6 +607,7 @@ packageGroups:
       - "de.gkvsv.erezeptabrechnungsdaten-1.5.4.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.5.0.tgz"
       - "de.basisprofil.r4-1.5.2.tgz"
+      - "hl7.terminology.r4#7.1.0"
     messageTransformations: ["meta_profile_slice_to_error"]
 
   # --- ABDA eRezeptAbgabedaten --------------------------------------------
@@ -585,30 +622,35 @@ packageGroups:
       - "de.abda.erezeptabgabedaten-1.1.2.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.1.3.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.abda.erezeptabgabedaten.1.2.0:
     packages:
       - "de.abda.erezeptabgabedaten-1.2.0.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.2.1.tgz"
       - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.abda.erezeptabgabedaten.1.3.1:
     packages:
       - "de.abda.erezeptabgabedaten-1.3.1.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.abda.erezeptabgabedaten.1.3.2:
     packages:
       - "de.abda.erezeptabgabedaten-1.3.2.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.abda.erezeptabgabedaten.1.4.2:
     packages:
       - "de.abda.erezeptabgabedaten-1.4.2.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.4.2.tgz"
       - "de.basisprofil.r4-1.3.2.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.abda.erezeptabgabedaten.1.5.0:
     packages:
@@ -790,11 +832,13 @@ profileFamilies:
             validTill: 2023-06-30
       "1.3":
         groups:
-          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.3.0
-            validFrom: 2023-07-01
-            validTill: 2024-03-31
+          #- packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.3.0
+          #  validFrom: 2023-07-01
+          #  validTill: 2024-03-31
           - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.3.4
-            validFrom: 2024-04-01
+            #validFrom: 2024-04-01
+            # Following Agreement with ABDA, the 1.3.4 superseds the 1.3.0 completely
+            validFrom: 2023-07-01
             validTill: 2024-10-31
       "1.4":
         groups:
