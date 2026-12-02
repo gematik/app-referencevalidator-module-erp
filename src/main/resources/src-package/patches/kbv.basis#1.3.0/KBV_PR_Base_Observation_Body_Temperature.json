@@ -123,9 +123,30 @@
         "max": "0"
       },
       {
-        "id": "Observation.value[x].unit",
+        "id": "Observation.value[x]:valueQuantity",
+        "path": "Observation.value[x]",
+        "sliceName": "valueQuantity",
+        "definition": "Hier wird der Messwert angegeben.",
+        "type": [
+          {
+            "code": "Quantity"
+          }
+        ]
+      },
+      {
+        "id": "Observation.value[x]:valueQuantity.value",
+        "path": "Observation.value[x].value",
+        "definition": "Hier wird der numerische Messwert angegeben."
+      },
+      {
+        "id": "Observation.value[x]:valueQuantity.unit",
         "path": "Observation.value[x].unit",
         "patternString": "Celsius"
+      },
+      {
+        "id": "Observation.value[x]:valueQuantity.code",
+        "path": "Observation.value[x].code",
+        "definition": "Hier wird die Einheit des Messwerts angegeben."
       },
       {
         "id": "Observation.dataAbsentReason",

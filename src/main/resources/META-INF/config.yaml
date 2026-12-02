@@ -1,16 +1,16 @@
-configSpecVersion: '3.0'
+configSpecVersion: "3.0"
 name: erp
-author: 'gematik GmbH'
-description: 'Reference Validator Plugin for the electronic prescription (e-Rezept)'
-version: '${project.version}'
+author: "gematik GmbH"
+description: "Reference Validator Plugin for the electronic prescription (e-Rezept)"
+version: "${project.version}"
 errorOnUnknownProfile: true
 anyExtensionsAllowed: false
 
 ignoredCodeSystems:
   - "http://fhir.de/CodeSystem/ifa/pzn"
   - "http://fhir.de/CodeSystem/ask"
-  - "http://fhir.de/CodeSystem/bfarm/atc"                                                              # epa-Medication
-  - "http://snomed.info/sct"                                                                           # epa-Medication
+  - "http://fhir.de/CodeSystem/bfarm/atc" # epa-Medication
+  - "http://snomed.info/sct" # epa-Medication
   - "https://terminologieserver.bfarm.de/fhir/CodeSystem/arzneimittel-referenzdaten-pharmazeutisches-produkt" # epa-Medication
 
 ignoredValueSets:
@@ -29,10 +29,11 @@ globalSuppressionRules:
   - ruleId: "COUNTRY-ISO-INFO"
     messagePattern: ".*iso3166-1-2.*code 'D'.*"
     reason: "Known legacy country code handling"
+  - ruleId: "EUR-currency"
+    messagePattern: ".*EUR.*urn:iso:std:iso:4217.*"
+    reason: "The ValueSet cannot be validated in offline mode"
 
 messageTransformations:
-  # Obwohl die Profile mehrfache meta.profile-Angaben technisch zulassen, wurden
-  # diese bis auf Weiteres für die Verwendung im E-Rezept-Kontext verboten
   meta_profile_slice_to_error:
     - severityLevelFrom: "information"
       severityLevelTo: "error"
@@ -73,6 +74,141 @@ messageTransformations:
 
 packageGroups:
   # --- KBV eRP (https://update.kbv.de/ita-update/DigitaleMuster/ERP) ---------
+  kbv.ita.erp.1.0.1:
+    packages:
+      - "kbv.ita.erp-1.0.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  kbv.ita.erp.1.0.2:
+    packages:
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  kbv.ita.erp.1.0.2-4-2022:
+    packages:
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-0.9.9.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  kbv.ita.erp.1.0.2-7-2022:
+    packages:
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.0.0.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  kbv.ita.erp.1.0.2-4-2023:
+    packages:
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.1.0.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  kbv.ita.erp.1.0.2-7-2023:
+    packages:
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  kbv.ita.erp.1.1.1:
+    packages:
+      - "kbv.ita.erp-1.1.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+
+  kbv.ita.erp.1.1.2:
+    packages:
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+
+  kbv.ita.erp.1.1.2-7-2024:
+    packages:
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+
+  kbv.ita.erp.1.1.2-10-2024:
+    packages:
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.5.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+
+  kbv.ita.erp.1.1.2-4-2025:
+    packages:
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+
+  kbv.ita.erp.1.3.2:
+    packages:
+      - "kbv.ita.erp-1.3.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
+      - "kbv.ita.for-1.2.0.tgz"
+      - "kbv.basis-1.7.0.tgz"
+      - "de.basisprofil.r4-1.5.2.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
+
+  kbv.ita.erp.1.3.3:
+    packages:
+      - "kbv.ita.erp-1.3.3.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
+      - "kbv.ita.for-1.2.1.tgz"
+      - "kbv.basis-1.7.0.tgz"
+      - "de.basisprofil.r4-1.5.2.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
+
+  kbv.ita.erp.1.3.3-7-2026:
+    packages:
+      - "kbv.ita.erp-1.3.3.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.7.0.tgz"
+      - "kbv.ita.for-1.2.1.tgz"
+      - "kbv.basis-1.7.0.tgz"
+      - "de.basisprofil.r4-1.5.2.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
+
+  kbv.ita.erp.1.3.3-10-2026:
+    packages:
+      - "kbv.ita.erp-1.3.3.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.8.0.tgz"
+      - "kbv.ita.for-1.2.1.tgz"
+      - "kbv.basis-1.7.0.tgz"
+      - "de.basisprofil.r4-1.5.2.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
+
+  kbv.ita.erp.1.4.3:
+    packages:
+      - "kbv.ita.erp-1.4.3.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.7.0.tgz"
+      - "kbv.ita.for-1.3.1.tgz"
+      - "kbv.basis-1.7.0.tgz"
+      - "de.basisprofil.r4-1.5.2.tgz"
+      - "de.fhir.medication-1.0.7.tgz"
+      - "hl7.terminology.r4-7.2.0.tgz"
+      - "hl7.fhir.uv.extensions.r4-5.3.0.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.4.4:
     packages:
@@ -84,7 +220,7 @@ packageGroups:
       - "de.fhir.medication-1.0.7.tgz"
       - "hl7.terminology.r4-7.2.0.tgz"
       - "hl7.fhir.uv.extensions.r4-5.3.0.tgz"
-    messageTransformations: [ "meta_profile_slice_to_error" ]
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.ita.erp.1.4.4-10-2026:
     packages:
@@ -96,9 +232,16 @@ packageGroups:
       - "de.fhir.medication-1.0.7.tgz"
       - "hl7.terminology.r4-7.2.0.tgz"
       - "hl7.fhir.uv.extensions.r4-5.3.0.tgz"
-    messageTransformations: [ "meta_profile_slice_to_error" ]
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   # --- KBV eVDGA -------------------------------------------------------------
+  kbv.itv.evdga.1.1.0-4-2025:
+    packages:
+      - "kbv.itv.evdga-1.1.1.tgz"
+      - "gematik.kbv.evdga.sfhir.cs.vs-1.0.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
 
   kbv.itv.evdga.1.2.1:
     packages:
@@ -107,7 +250,7 @@ packageGroups:
       - "kbv.ita.for-1.2.0.tgz"
       - "kbv.basis-1.7.0.tgz"
       - "gematik.kbv.evdga.sfhir.cs.vs-1.0.0.tgz"
-    messageTransformations: [ "meta_profile_slice_to_error" ]
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   kbv.itv.evdga.1.2.2:
     packages:
@@ -116,9 +259,176 @@ packageGroups:
       - "kbv.ita.for-1.2.1.tgz"
       - "kbv.basis-1.7.0.tgz"
       - "gematik.kbv.evdga.sfhir.cs.vs-1.0.0.tgz"
-    messageTransformations: [ "meta_profile_slice_to_error" ]
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   # --- gematik eRP Workflow (https://simplifier.net/erezept-workflow) --------
+  de.gematik.erezept-workflow.r4.1.0.3-1:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.0.3-1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
+      - "kbv.ita.erp-1.0.1.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  de.gematik.erezept-workflow.r4.1.1.1:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  de.gematik.erezept-workflow.r4.1.1.1-4-2022:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-0.9.9.tgz"
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  de.gematik.erezept-workflow.r4.1.1.1-7-2022:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.0.0.tgz"
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  de.gematik.erezept-workflow.r4.1.1.1-4-2023:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.1.0.tgz"
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  de.gematik.erezept-workflow.r4.1.2.2:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
+      - "kbv.ita.erp-1.1.1.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  de.gematik.erezept-workflow.r4.1.2.2-1-2024:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gematik.erezept-workflow.r4.1.2.2-7-2024:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.3.0.tgz"
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gematik.erezept-workflow.r4.1.2.2-10-2024:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.5.0.tgz"
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gematik.erezept-workflow.r4.1.2.2-4-2025:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gematik.erezept-workflow.r4.1.3.1:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.3.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.5.0.tgz"
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gematik.erezept-workflow.r4.1.3.1-4-2025:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.3.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gematik.erezept-workflow.r4.1.4.3:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.4.3.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.5.0.tgz"
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.gematik.epa.medication-1.0.3.tgz"
+      - "de.gematik.fhir.directory-0.11.12.tgz"
+      - "de.ihe-d.terminology-3.0.0.tgz"
+      - "de.basisprofil.r4-1.5.0.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
+
+  de.gematik.erezept-workflow.r4.1.4.3-4-2025:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.4.3.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.gematik.epa.medication-1.0.3.tgz"
+      - "de.gematik.fhir.directory-0.11.12.tgz"
+      - "de.ihe-d.terminology-3.0.0.tgz"
+      - "de.basisprofil.r4-1.5.0.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
+
+  de.gematik.erezept-workflow.r4.1.5.2:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.5.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
+      - "de.gematik.epa.medication-1.0.6-2.tgz"
+      - "de.gematik.epa-1.0.6-2.tgz"
+      - "de.gematik.fhir.directory-0.11.25.tgz"
+      - "de.ihe-d.terminology-3.0.1.tgz"
+      - "hl7.fhir.uv.extensions.r4-5.2.0.tgz"
+      - "hl7.terminology.r4-6.3.0.tgz"
+      - "de.gematik.terminology-1.0.5-4.tgz"
+      - "de.gematik.ti-1.0.1.tgz"
+      - "de.basisprofil.r4-1.5.2.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
+
+  de.gematik.erezept-workflow.r4.1.5.2-07-2026:
+    packages:
+      - "de.gematik.erezept-workflow.r4-1.5.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.7.0.tgz"
+      - "de.gematik.epa.medication-1.0.6-2.tgz"
+      - "de.gematik.epa-1.0.6-2.tgz"
+      - "de.gematik.fhir.directory-0.11.25.tgz"
+      - "de.ihe-d.terminology-3.0.1.tgz"
+      - "hl7.fhir.uv.extensions.r4-5.2.0.tgz"
+      - "hl7.terminology.r4-6.3.0.tgz"
+      - "de.gematik.terminology-1.0.5-4.tgz"
+      - "de.gematik.ti-1.0.1.tgz"
+      - "de.basisprofil.r4-1.5.2.tgz"
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.6.4:
     packages:
@@ -134,7 +444,7 @@ packageGroups:
       - "de.gematik.terminology-1.0.9.tgz"
       - "de.gematik.ti-1.3.1.tgz"
       - "de.basisprofil.r4-1.5.4.tgz"
-    messageTransformations: [ "bundle_multiple_profiles_to_info" ]
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   de.gematik.erezept-workflow.r4.1.6.4-10-2026:
     packages:
@@ -150,576 +460,260 @@ packageGroups:
       - "de.gematik.terminology-1.0.9.tgz"
       - "de.gematik.ti-1.3.1.tgz"
       - "de.basisprofil.r4-1.5.4.tgz"
-    messageTransformations: [ "bundle_multiple_profiles_to_info" ]
+    messageTransformations: ["bundle_multiple_profiles_to_info"]
 
   # --- ABDA eRezeptAbgabedaten GKV --------------------------------------------
+  # Malformed JSON Content
+  #de.gkvsv.erezeptabrechnungsdaten.1.0.4:
+  #  packages:
+  #    - "de.gkvsv.erezeptabrechnungsdaten-1.0.4.tgz"
+  #    - "de.abda.erezeptabgabedaten-1.0.3.tgz"
+  #    - "de.gematik.erezept-workflow.r4-1.0.3-1.tgz"
+  #    - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
+  #    - "kbv.ita.erp-1.0.1.tgz"
+  #    - "kbv.ita.for-1.0.3.tgz"
+  #    - "kbv.basis-1.1.3.tgz"
+  #    - "de.basisprofil.r4-0.9.13.tgz"
 
-  de.abda.erezeptabgabedaten.1.5.0:
+  de.gkvsv.erezeptabrechnungsdaten.1.0.5:
     packages:
-      - "de.abda.erezeptabgabedaten-1.5.0.tgz"
-      - "de.abda.erezeptabgabedatenbasis-1.5.0.tgz"
-      - "de.basisprofil.r4-1.5.2.tgz"
-    messageTransformations: [ "meta_profile_slice_to_error" ]
+      - "de.gkvsv.erezeptabrechnungsdaten-1.0.5.tgz"
+      - "de.abda.erezeptabgabedaten-1.0.3.tgz"
+      - "de.gematik.erezept-workflow.r4-1.0.3-1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
+      - "kbv.ita.erp-1.0.1.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
 
-  # --- ABDA eRezeptAbgabedaten PKV --------------------------------------------
-
-  de.abda.erezeptabgabedatenpkv.1.4.0:
+  de.gkvsv.erezeptabrechnungsdaten.1.0.6:
     packages:
-      - "de.abda.erezeptabgabedatenpkv-1.4.0.tgz"
-      - "de.abda.erezeptabgabedatenbasis-1.5.0.tgz"
-      - "de.basisprofil.r4-1.5.2.tgz"
-    messageTransformations: [ "meta_profile_slice_to_error" ]
+      - "de.gkvsv.erezeptabrechnungsdaten-1.0.6.tgz"
+      - "de.abda.erezeptabgabedaten-1.0.3.tgz"
+      - "de.gematik.erezept-workflow.r4-1.0.3-1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
+      - "kbv.ita.erp-1.0.1.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
 
-  # --- gematik eRP Patientenrechnung -------------------------------------------
-
-  de.gematik.erezept-patientenrechnung.r4.1.1.0:
+  de.gkvsv.erezeptabrechnungsdaten.1.1.0:
     packages:
-      - "de.gematik.erezept-patientenrechnung.r4-1.1.0.tgz"
-      - "de.basisprofil.r4-1.5.2.tgz"
+      - "de.gkvsv.erezeptabrechnungsdaten-1.1.0.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.1.3.tgz"
+      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
 
-  # --- GKVSV eRezeptAbrechnungsdaten -------------------------------------------
+  de.gkvsv.erezeptabrechnungsdaten.1.1.0-4-2022:
+    packages:
+      - "de.gkvsv.erezeptabrechnungsdaten-1.1.0.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.1.3.tgz"
+      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-0.9.9.tgz"
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  de.gkvsv.erezeptabrechnungsdaten.1.2.0:
+    packages:
+      - "de.gkvsv.erezeptabrechnungsdaten-1.2.0.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.2.1.tgz"
+      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.0.0.tgz"
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  de.gkvsv.erezeptabrechnungsdaten.1.2.0-4-2023:
+    packages:
+      - "de.gkvsv.erezeptabrechnungsdaten-1.2.0.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.2.1.tgz"
+      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.1.0.tgz"
+      - "kbv.ita.erp-1.0.2.tgz"
+      - "kbv.ita.for-1.0.3.tgz"
+      - "kbv.basis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  de.gkvsv.erezeptabrechnungsdaten.1.3.0:
+    packages:
+      - "de.gkvsv.erezeptabrechnungsdaten-1.3.0.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gkvsv.erezeptabrechnungsdaten.1.3.4:
+    packages:
+      - "de.gkvsv.erezeptabrechnungsdaten-1.3.4.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gkvsv.erezeptabrechnungsdaten.1.4.2:
+    packages:
+      - "de.gkvsv.erezeptabrechnungsdaten-1.4.2.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.4.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
   de.gkvsv.erezeptabrechnungsdaten.1.5.1:
     packages:
       - "de.gkvsv.erezeptabrechnungsdaten-1.5.1.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.5.0.tgz"
       - "de.basisprofil.r4-1.5.2.tgz"
-    messageTransformations: [ "meta_profile_slice_to_error" ]
+    messageTransformations: ["meta_profile_slice_to_error"]
 
   de.gkvsv.erezeptabrechnungsdaten.1.5.4:
     packages:
       - "de.gkvsv.erezeptabrechnungsdaten-1.5.4.tgz"
       - "de.abda.erezeptabgabedatenbasis-1.5.0.tgz"
       - "de.basisprofil.r4-1.5.2.tgz"
-    messageTransformations: [ "meta_profile_slice_to_error" ]
+    messageTransformations: ["meta_profile_slice_to_error"]
 
-#  # Legacy package sets migrated from dependencyLists.
-#  kbv.ita.erp.1.0.1:
-#    packages:
-#      - "kbv.ita.erp-1.0.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  kbv.ita.erp.1.0.2:
-#    packages:
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  kbv.ita.erp.1.0.2-4-2022:
-#    packages:
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-0.9.9.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  kbv.ita.erp.1.0.2-7-2022:
-#    packages:
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.0.0.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  kbv.ita.erp.1.0.2-4-2023:
-#    packages:
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.1.0.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  kbv.ita.erp.1.0.2-7-2023:
-#    packages:
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  kbv.ita.erp.1.1.1:
-#    packages:
-#      - "kbv.ita.erp-1.1.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#
-#  kbv.ita.erp.1.1.2:
-#    packages:
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#
-#  kbv.ita.erp.1.1.2-7-2024:
-#    packages:
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#
-#  kbv.ita.erp.1.1.2-10-2024:
-#    packages:
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.5.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#
-#  kbv.ita.erp.1.1.2-4-2025:
-#    packages:
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#
-#  kbv.ita.erp-1.3.2:
-#    packages:
-#      - "kbv.ita.erp-1.3.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
-#      - "kbv.ita.for-1.2.0.tgz"
-#      - "kbv.basis-1.7.0.tgz"
-#      - "de.basisprofil.r4-1.5.2.tgz"
-#    messageTransformations: [ "meta_profile_slice_to_error" ]
-#
-#  kbv.ita.erp-1.3.3:
-#    packages:
-#      - "kbv.ita.erp-1.3.3.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
-#      - "kbv.ita.for-1.2.1.tgz"
-#      - "kbv.basis-1.7.0.tgz"
-#      - "de.basisprofil.r4-1.5.2.tgz"
-#    messageTransformations: [ "meta_profile_slice_to_error" ]
-#
-#  kbv.ita.erp-1.3.3-7-2026:
-#    packages:
-#      - "kbv.ita.erp-1.3.3.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.7.0.tgz"
-#      - "kbv.ita.for-1.2.1.tgz"
-#      - "kbv.basis-1.7.0.tgz"
-#      - "de.basisprofil.r4-1.5.2.tgz"
-#    messageTransformations: [ "meta_profile_slice_to_error" ]
-#
-#  kbv.ita.erp-1.3.3-10-2026:
-#    packages:
-#      - "kbv.ita.erp-1.3.3.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.8.0.tgz"
-#      - "kbv.ita.for-1.2.1.tgz"
-#      - "kbv.basis-1.7.0.tgz"
-#      - "de.basisprofil.r4-1.5.2.tgz"
-#    messageTransformations: [ "meta_profile_slice_to_error" ]
-#
-#  kbv.ita.erp-1.4.3:
-#    packages:
-#      - "kbv.ita.erp-1.4.3.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.7.0.tgz"
-#      - "kbv.ita.for-1.3.1.tgz"
-#      - "kbv.basis-1.7.0.tgz"
-#      - "de.basisprofil.r4-1.5.2.tgz"
-#      - "de.fhir.medication-1.0.7.tgz"
-#      - "hl7.terminology.r4-7.2.0.tgz"
-#      - "hl7.fhir.uv.extensions.r4-5.3.0.tgz"
-#    messageTransformations: [ "meta_profile_slice_to_error" ]
-#
-#  kbv.itv.evdga.1.1.0-4-2025:
-#    packages:
-#      - "kbv.itv.evdga-1.1.1.tgz"
-#      - "gematik.kbv.evdga.sfhir.cs.vs-1.0.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.0.3-1:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.0.3-1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
-#      - "kbv.ita.erp-1.0.1.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.1.1:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.1.1-4-2022:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-0.9.9.tgz"
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.1.1-7-2022:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.0.0.tgz"
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.1.1-4-2023:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.1.0.tgz"
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.2.2:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
-#      - "kbv.ita.erp-1.1.1.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.2.2-1-2024:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.2.2-7-2024:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.3.0.tgz"
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.2.2-10-2024:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.5.0.tgz"
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.2.2-4-2025:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.3.1:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.3.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.5.0.tgz"
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.3.1-4-2025:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.3.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gematik.erezept-workflow.r4.1.4.3:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.4.3.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.5.0.tgz"
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.gematik.epa.medication-1.0.3.tgz"
-#      - "de.gematik.fhir.directory-0.11.12.tgz"
-#      - "de.ihe-d.terminology-3.0.0.tgz"
-#      - "de.basisprofil.r4-1.5.0.tgz"
-#    messageTransformations: [ "bundle_multiple_profiles_to_info" ]
-#
-#  de.gematik.erezept-workflow.r4.1.4.3-4-2025:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.4.3.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.gematik.epa.medication-1.0.3.tgz"
-#      - "de.gematik.fhir.directory-0.11.12.tgz"
-#      - "de.ihe-d.terminology-3.0.0.tgz"
-#      - "de.basisprofil.r4-1.5.0.tgz"
-#    messageTransformations: [ "bundle_multiple_profiles_to_info" ]
-#
-#  de.gematik.erezept-workflow.r4.1.5.2:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.5.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.6.0.tgz"
-#      - "de.gematik.epa.medication-1.0.6-2.tgz"
-#      - "de.gematik.epa-1.0.6-2.tgz"
-#      - "de.gematik.fhir.directory-0.11.25.tgz"
-#      - "de.ihe-d.terminology-3.0.1.tgz"
-#      - "hl7.fhir.uv.extensions.r4-5.2.0.tgz"
-#      - "hl7.terminology.r4-6.3.0.tgz"
-#      - "de.gematik.terminology-1.0.5-4.tgz"
-#      - "de.gematik.ti-1.0.1.tgz"
-#      - "de.basisprofil.r4-1.5.2.tgz"
-#    messageTransformations: [ "bundle_multiple_profiles_to_info" ]
-#
-#  de.gematik.erezept-workflow.r4.1.5.2-07-2026:
-#    packages:
-#      - "de.gematik.erezept-workflow.r4-1.5.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.7.0.tgz"
-#      - "de.gematik.epa.medication-1.0.6-2.tgz"
-#      - "de.gematik.epa-1.0.6-2.tgz"
-#      - "de.gematik.fhir.directory-0.11.25.tgz"
-#      - "de.ihe-d.terminology-3.0.1.tgz"
-#      - "hl7.fhir.uv.extensions.r4-5.2.0.tgz"
-#      - "hl7.terminology.r4-6.3.0.tgz"
-#      - "de.gematik.terminology-1.0.5-4.tgz"
-#      - "de.gematik.ti-1.0.1.tgz"
-#      - "de.basisprofil.r4-1.5.2.tgz"
-#    messageTransformations: [ "bundle_multiple_profiles_to_info" ]
-#
-#  de.abda.erezeptabgabedaten.1.0.3:
-#    packages:
-#      - "de.abda.erezeptabgabedaten-1.0.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#    messageTransformations: [ "dav_abda_103_fixes" ]
-#
-#  de.abda.erezeptabgabedaten.1.1.2:
-#    packages:
-#      - "de.abda.erezeptabgabedaten-1.1.2.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.abda.erezeptabgabedaten.1.2.0:
-#    packages:
-#      - "de.abda.erezeptabgabedaten-1.2.0.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.2.1.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.abda.erezeptabgabedaten.1.3.1:
-#    packages:
-#      - "de.abda.erezeptabgabedaten-1.3.1.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.abda.erezeptabgabedaten.1.3.2:
-#    packages:
-#      - "de.abda.erezeptabgabedaten-1.3.2.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.abda.erezeptabgabedaten.1.4.2:
-#    packages:
-#      - "de.abda.erezeptabgabedaten-1.4.2.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.4.2.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.abda.erezeptabgabedatenpkv.1.2.0:
-#    packages:
-#      - "de.abda.erezeptabgabedatenpkv-1.2.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
-#
-#  de.abda.erezeptabgabedatenpkv.1.3.1:
-#    packages:
-#      - "de.abda.erezeptabgabedatenpkv-1.3.1.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.4.2.tgz"
-#
-#  de.gematik.erezept-patientenrechnung.r4.1.0.1:
-#    packages:
-#      - "de.gematik.erezept-patientenrechnung.r4-1.0.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
-#      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
-#      - "kbv.ita.erp-1.1.1.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gematik.erezept-patientenrechnung.r4.1.0.2-1-2024:
-#    packages:
-#      - "de.gematik.erezept-patientenrechnung.r4-1.0.2.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
-#      - "de.gematik.erezept-workflow.r4-1.2.3.tgz"
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gematik.erezept-patientenrechnung.r4.1.0.3-7-2024:
-#    packages:
-#      - "de.gematik.erezept-patientenrechnung.r4-1.0.3.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.3.0.tgz"
-#      - "de.gematik.erezept-workflow.r4-1.3.1.tgz"
-#      - "kbv.ita.erp-1.1.2.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gematik.erezept-patientenrechnung.r4.1.0.4-1-2025:
-#    packages:
-#      - "de.gematik.erezept-patientenrechnung.r4-1.0.4.tgz"
-#      - "kbv.ita.for-1.1.0.tgz"
-#      - "kbv.basis-1.3.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gkvsv.erezeptabrechnungsdaten.1.0.4:
-#    packages:
-#      - "de.gkvsv.erezeptabrechnungsdaten-1.0.4.tgz"
-#      - "de.abda.erezeptabgabedaten-1.0.3.tgz"
-#      - "de.gematik.erezept-workflow.r4-1.0.3-1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
-#      - "kbv.ita.erp-1.0.1.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gkvsv.erezeptabrechnungsdaten.1.0.5:
-#    packages:
-#      - "de.gkvsv.erezeptabrechnungsdaten-1.0.5.tgz"
-#      - "de.abda.erezeptabgabedaten-1.0.3.tgz"
-#      - "de.gematik.erezept-workflow.r4-1.0.3-1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
-#      - "kbv.ita.erp-1.0.1.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gkvsv.erezeptabrechnungsdaten.1.0.6:
-#    packages:
-#      - "de.gkvsv.erezeptabrechnungsdaten-1.0.6.tgz"
-#      - "de.abda.erezeptabgabedaten-1.0.3.tgz"
-#      - "de.gematik.erezept-workflow.r4-1.0.3-1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
-#      - "kbv.ita.erp-1.0.1.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gkvsv.erezeptabrechnungsdaten.1.1.0:
-#    packages:
-#      - "de.gkvsv.erezeptabrechnungsdaten-1.1.0.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.1.3.tgz"
-#      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-0.9.8.tgz"
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gkvsv.erezeptabrechnungsdaten.1.1.0-4-2022:
-#    packages:
-#      - "de.gkvsv.erezeptabrechnungsdaten-1.1.0.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.1.3.tgz"
-#      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-0.9.9.tgz"
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gkvsv.erezeptabrechnungsdaten.1.2.0:
-#    packages:
-#      - "de.gkvsv.erezeptabrechnungsdaten-1.2.0.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.2.1.tgz"
-#      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.0.0.tgz"
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gkvsv.erezeptabrechnungsdaten.1.2.0-4-2023:
-#    packages:
-#      - "de.gkvsv.erezeptabrechnungsdaten-1.2.0.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.2.1.tgz"
-#      - "de.gematik.erezept-workflow.r4-1.1.1.tgz"
-#      - "gematik.kbv.sfhir.cs.vs-1.1.0.tgz"
-#      - "kbv.ita.erp-1.0.2.tgz"
-#      - "kbv.ita.for-1.0.3.tgz"
-#      - "kbv.basis-1.1.3.tgz"
-#      - "de.basisprofil.r4-0.9.13.tgz"
-#
-#  de.gkvsv.erezeptabrechnungsdaten.1.3.0:
-#    packages:
-#      - "de.gkvsv.erezeptabrechnungsdaten-1.3.0.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gkvsv.erezeptabrechnungsdaten.1.3.4:
-#    packages:
-#      - "de.gkvsv.erezeptabrechnungsdaten-1.3.4.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
-#  de.gkvsv.erezeptabrechnungsdaten.1.4.2:
-#    packages:
-#      - "de.gkvsv.erezeptabrechnungsdaten-1.4.2.tgz"
-#      - "de.abda.erezeptabgabedatenbasis-1.4.0.tgz"
-#      - "de.basisprofil.r4-1.3.2.tgz"
-#
+  # --- ABDA eRezeptAbgabedaten --------------------------------------------
+  de.abda.erezeptabgabedaten.1.0.3:
+    packages:
+      - "de.abda.erezeptabgabedaten-1.0.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+    messageTransformations: ["dav_abda_103_fixes"]
+
+  de.abda.erezeptabgabedaten.1.1.2:
+    packages:
+      - "de.abda.erezeptabgabedaten-1.1.2.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.1.3.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  de.abda.erezeptabgabedaten.1.2.0:
+    packages:
+      - "de.abda.erezeptabgabedaten-1.2.0.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.2.1.tgz"
+      - "de.basisprofil.r4-0.9.13.tgz"
+
+  de.abda.erezeptabgabedaten.1.3.1:
+    packages:
+      - "de.abda.erezeptabgabedaten-1.3.1.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.abda.erezeptabgabedaten.1.3.2:
+    packages:
+      - "de.abda.erezeptabgabedaten-1.3.2.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.abda.erezeptabgabedaten.1.4.2:
+    packages:
+      - "de.abda.erezeptabgabedaten-1.4.2.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.4.2.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.abda.erezeptabgabedaten.1.5.0:
+    packages:
+      - "de.abda.erezeptabgabedaten-1.5.0.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.5.0.tgz"
+      - "de.basisprofil.r4-1.5.2.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
+
+  # --- ABDA eRezeptAbgabedaten PKV --------------------------------------------
+  de.abda.erezeptabgabedatenpkv.1.2.0:
+    packages:
+      - "de.abda.erezeptabgabedatenpkv-1.2.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.3.1.tgz"
+
+  de.abda.erezeptabgabedatenpkv.1.3.1:
+    packages:
+      - "de.abda.erezeptabgabedatenpkv-1.3.1.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.4.2.tgz"
+
+  de.abda.erezeptabgabedatenpkv.1.4.0:
+    packages:
+      - "de.abda.erezeptabgabedatenpkv-1.4.0.tgz"
+      - "de.abda.erezeptabgabedatenbasis-1.5.0.tgz"
+      - "de.basisprofil.r4-1.5.2.tgz"
+    messageTransformations: ["meta_profile_slice_to_error"]
+
+  # --- gematik eRP Patientenrechnung -------------------------------------------
+  de.gematik.erezept-patientenrechnung.r4.1.0.1:
+    packages:
+      - "de.gematik.erezept-patientenrechnung.r4-1.0.1.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
+      - "de.gematik.erezept-workflow.r4-1.2.2.tgz"
+      - "kbv.ita.erp-1.1.1.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gematik.erezept-patientenrechnung.r4.1.0.2-1-2024:
+    packages:
+      - "de.gematik.erezept-patientenrechnung.r4-1.0.2.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.2.0.tgz"
+      - "de.gematik.erezept-workflow.r4-1.2.3.tgz"
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gematik.erezept-patientenrechnung.r4.1.0.3-7-2024:
+    packages:
+      - "de.gematik.erezept-patientenrechnung.r4-1.0.3.tgz"
+      - "gematik.kbv.sfhir.cs.vs-1.3.0.tgz"
+      - "de.gematik.erezept-workflow.r4-1.3.1.tgz"
+      - "kbv.ita.erp-1.1.2.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gematik.erezept-patientenrechnung.r4.1.0.4-1-2025:
+    packages:
+      - "de.gematik.erezept-patientenrechnung.r4-1.0.4.tgz"
+      - "kbv.ita.for-1.1.0.tgz"
+      - "kbv.basis-1.3.0.tgz"
+      - "de.basisprofil.r4-1.3.2.tgz"
+
+  de.gematik.erezept-patientenrechnung.r4.1.1.0:
+    packages:
+      - "de.gematik.erezept-patientenrechnung.r4-1.1.0.tgz"
+      - "de.basisprofil.r4-1.5.2.tgz"
 
 profileFamilies:
   dav_abgabedaten:
     canonicalBase: http://fhir.abda.de/eRezeptAbgabedaten/StructureDefinition
-    defaultVersion: '1.5'
+    defaultVersion: "1.5"
     versions:
-      #1.0.3:
-      #  groups:
-      #    - packageGroupName: de.abda.erezeptabgabedaten.1.0.3
-      #      validFrom: 2021-07-01
-      #      validTill: 2022-01-31
-      #1.1.0:
-      #  groups:
-      #    - packageGroupName: de.abda.erezeptabgabedaten.1.1.2
-      #      validFrom: 2022-01-01
-      #      validTill: 2022-06-30
-      #'1.2':
-      #  groups:
-      #    - packageGroupName: de.abda.erezeptabgabedaten.1.2.0
-      #      validFrom: 2022-07-01
-      #      validTill: 2023-06-30
-      #'1.3':
-      #  groups:
-      #    - packageGroupName: de.abda.erezeptabgabedaten.1.3.1
-      #      validFrom: 2023-07-01
-      #      validTill: 2023-12-31
-      #    - packageGroupName: de.abda.erezeptabgabedaten.1.3.2
-      #      validFrom: 2024-01-01
-      #      validTill: 2025-04-15
-      #'1.4':
-      #  groups:
-      #    - packageGroupName: de.abda.erezeptabgabedaten.1.4.2
-      #      validFrom: 2024-11-01
-      #      validTill: 2026-01-11
-      '1.5':
+      "1.0.3":
+        groups:
+          - packageGroupName: de.abda.erezeptabgabedaten.1.0.3
+            validFrom: 2021-07-01
+            validTill: 2022-01-31
+      "1.1.0":
+        groups:
+          - packageGroupName: de.abda.erezeptabgabedaten.1.1.2
+            validFrom: 2022-01-01
+            validTill: 2022-06-30
+      "1.2":
+        groups:
+          - packageGroupName: de.abda.erezeptabgabedaten.1.2.0
+            validFrom: 2022-07-01
+            validTill: 2023-06-30
+      "1.3":
+        groups:
+          - packageGroupName: de.abda.erezeptabgabedaten.1.3.1
+            validFrom: 2023-07-01
+            validTill: 2023-12-31
+          - packageGroupName: de.abda.erezeptabgabedaten.1.3.2
+            validFrom: 2024-01-01
+            validTill: 2025-04-15
+      "1.4":
+        groups:
+          - packageGroupName: de.abda.erezeptabgabedaten.1.4.2
+            validFrom: 2024-11-01
+            validTill: 2026-01-11
+      "1.5":
         groups:
           - packageGroupName: de.abda.erezeptabgabedaten.1.5.0
             validFrom: 2025-10-01
@@ -731,56 +725,24 @@ profileFamilies:
       DAV-PR-ERP-Apotheke: {}
       DAV-PR-ERP-ZusatzdatenEinheit: {}
       DAV-PR-ERP-ZusatzdatenHerstellung: {}
-
-  dav_abgabedaten_legacy_2:
-    canonicalBase: http://fhir.abda.de/eRezeptAbgabedaten/StructureDefinition
-    defaultVersion: '1.5'
-    versions:
-      #1.1.0:
-      #  groups:
-      #    - packageGroupName: de.abda.erezeptabgabedaten.1.1.2
-      #      validFrom: 2022-01-01
-      #      validTill: 2022-06-30
-      #'1.2':
-      #  groups:
-      #    - packageGroupName: de.abda.erezeptabgabedaten.1.2.0
-      #      validFrom: 2022-07-01
-      #      validTill: 2023-06-30
-      #'1.3':
-      #  groups:
-      #    - packageGroupName: de.abda.erezeptabgabedaten.1.3.1
-      #      validFrom: 2023-07-01
-      #      validTill: 2023-12-31
-      #    - packageGroupName: de.abda.erezeptabgabedaten.1.3.2
-      #      validFrom: 2024-01-01
-      #      validTill: 2025-04-15
-      #'1.4':
-      #  groups:
-      #    - packageGroupName: de.abda.erezeptabgabedaten.1.4.2
-      #      validFrom: 2024-11-01
-      #      validTill: 2026-01-11
-      '1.5':
-        groups:
-          - packageGroupName: de.abda.erezeptabgabedaten.1.5.0
-            validFrom: 2025-10-01
-    profiles:
       DAV-PR-ERP-Abgabeinformationen:
         validityDateSource: whenHandedOver
+
   dav_pkv:
     canonicalBase: http://fhir.abda.de/eRezeptAbgabedaten/StructureDefinition
-    defaultVersion: '1.4'
+    defaultVersion: "1.4"
     versions:
-      #'1.2':
-      #  groups:
-      #    - packageGroupName: de.abda.erezeptabgabedatenpkv.1.2.0
-      #      validFrom: 2023-07-01
-      #      validTill: 2025-06-30
-      #'1.3':
-      #  groups:
-      #    - packageGroupName: de.abda.erezeptabgabedatenpkv.1.3.1
-      #      validFrom: 2024-11-01
-      #      validTill: 2026-01-11
-      '1.4':
+      "1.2":
+        groups:
+          - packageGroupName: de.abda.erezeptabgabedatenpkv.1.2.0
+            validFrom: 2023-07-01
+            validTill: 2025-06-30
+      "1.3":
+        groups:
+          - packageGroupName: de.abda.erezeptabgabedatenpkv.1.3.1
+            validFrom: 2024-11-01
+            validTill: 2026-01-11
+      "1.4":
         groups:
           - packageGroupName: de.abda.erezeptabgabedatenpkv.1.4.0
             validFrom: 2025-10-01
@@ -797,22 +759,49 @@ profileFamilies:
 
   gkvsv_abrechnung:
     canonicalBase: https://fhir.gkvsv.de/StructureDefinition
-    defaultVersion: '1.5'
+    defaultVersion: "1.5"
     versions:
-      #'1.3':
-      #  groups:
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.3.0
-      #      validFrom: 2023-07-01
-      #      validTill: 2024-03-31
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.3.4
-      #      validFrom: 2024-04-01
-      #      validTill: 2024-10-31
-      #'1.4':
-      #  groups:
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.4.2
-      #      validFrom: 2024-11-01
-      #      validTill: 2025-09-30
-      '1.5':
+      "1.0":
+        groups:
+          #- packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.4
+          #  validFrom: 2021-07-01
+          #  validTill: 2021-09-30
+          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.5
+            validFrom: 2021-07-01
+            validTill: 2021-09-30
+          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.6
+            validFrom: 2021-07-01
+            validTill: 2021-12-31
+      "1.1":
+        groups:
+          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.1.0
+            validFrom: 2022-01-01
+            validTill: 2022-03-31
+          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.1.0-4-2022
+            validFrom: 2022-04-01
+            validTill: 2022-06-30
+      "1.2":
+        groups:
+          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.2.0
+            validFrom: 2022-07-01
+            validTill: 2023-03-31
+          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.2.0-4-2023
+            validFrom: 2023-04-01
+            validTill: 2023-06-30
+      "1.3":
+        groups:
+          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.3.0
+            validFrom: 2023-07-01
+            validTill: 2024-03-31
+          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.3.4
+            validFrom: 2024-04-01
+            validTill: 2024-10-31
+      "1.4":
+        groups:
+          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.4.2
+            validFrom: 2024-11-01
+            validTill: 2025-09-30
+      "1.5":
         groups:
           - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.5.1
             validFrom: 2025-10-01
@@ -824,210 +813,77 @@ profileFamilies:
       GKVSV_PR_TA7_Rechnung_Bundle:
         validityDateSource: Bundle.entry.resource.where(meta.profile.contains('GKVSV_PR_TA7_Rechnung_Composition')).date
       GKVSV_PR_TA7_Rechnung_Composition:
-        validityDateSourceByVersion:
-          '1.3': date
-          '1.4': Bundle.entry.resource.where(meta.profile.contains('GKVSV_PR_TA7_Rechnung_Composition')).date
-          '1.5': Bundle.entry.resource.where(meta.profile.contains('GKVSV_PR_TA7_Rechnung_Composition')).date
+        validityDateSource: date
       GKVSV_PR_TA7_Rechnung_List: {}
-
-  gkvsv_abrechnung_legacy_2:
-    canonicalBase: https://fhir.gkvsv.de/StructureDefinition
-    defaultVersion: '1.5'
-    versions:
-      #1.0.4:
-      #  groups:
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.4
-      #      validFrom: 2021-07-01
-      #      validTill: 2021-09-30
-      #1.0.5:
-      #  groups:
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.5
-      #      validFrom: 2021-07-01
-      #      validTill: 2021-09-30
-      #1.0.6:
-      #  groups:
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.6
-      #      validFrom: 2021-07-01
-      #      validTill: 2021-12-31
-      #1.1.0:
-      #  groups:
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.1.0
-      #      validFrom: 2022-01-01
-      #      validTill: 2022-03-31
-      #'1.2':
-      #  groups:
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.2.0
-      #      validFrom: 2022-07-01
-      #      validTill: 2023-03-31
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.2.0-4-2023
-      #      validFrom: 2023-04-01
-      #      validTill: 2023-06-30
-      #'1.3':
-      #  groups:
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.3.0
-      #      validFrom: 2023-07-01
-      #      validTill: 2024-03-31
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.3.4
-      #      validFrom: 2024-04-01
-      #      validTill: 2024-10-31
-      #'1.4':
-      #  groups:
-      #    - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.4.2
-      #      validFrom: 2024-11-01
-      #      validTill: 2025-09-30
-      '1.5':
-        groups:
-          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.5.1
-            validFrom: 2025-10-01
-            validTill: 2026-12-31
-          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.5.4
-            validFrom: 2027-01-01
-    profiles:
       GKVSV_PR_ERP_eAbrechnungsdaten: {}
       GKVSV_PR_TA7_RezeptBundle: {}
-
-#  gkvsv_abrechnung_legacy_3:
-#    canonicalBase: https://fhir.gkvsv.de/StructureDefinition
-#    versions:
-#      1.0.4:
-#        groups:
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.4
-#            validFrom: 2021-07-01
-#            validTill: 2021-09-30
-#      1.0.5:
-#        groups:
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.5
-#            validFrom: 2021-07-01
-#            validTill: 2021-09-30
-#      1.0.6:
-#        groups:
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.6
-#            validFrom: 2021-07-01
-#            validTill: 2021-12-31
-#      1.1.0:
-#        groups:
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.1.0
-#            validFrom: 2022-01-01
-#            validTill: 2022-03-31
-#      '1.2':
-#        groups:
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.2.0
-#            validFrom: 2022-07-01
-#            validTill: 2023-03-31
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.2.0-4-2023
-#            validFrom: 2023-04-01
-#            validTill: 2023-06-30
-#      '1.3':
-#        groups:
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.3.0
-#            validFrom: 2023-07-01
-#            validTill: 2024-03-31
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.3.4
-#            validFrom: 2024-04-01
-#            validTill: 2024-10-31
-#    profiles:
-#      GKVSV_PR_TA7_Rechnung: {}
-
-#  gkvsv_abrechnung_legacy_4:
-#    canonicalBase: https://fhir.gkvsv.de/StructureDefinition
-#    versions:
-#      1.0.4:
-#        groups:
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.4
-#            validFrom: 2021-07-01
-#            validTill: 2021-09-30
-#      1.0.5:
-#        groups:
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.5
-#            validFrom: 2021-07-01
-#            validTill: 2021-09-30
-#      1.0.6:
-#        groups:
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.0.6
-#            validFrom: 2021-07-01
-#            validTill: 2021-12-31
-#      1.1.0:
-#        groups:
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.1.0
-#            validFrom: 2022-01-01
-#            validTill: 2022-03-31
-#      '1.2':
-#        groups:
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.2.0
-#            validFrom: 2022-07-01
-#            validTill: 2023-03-31
-#          - packageGroupName: de.gkvsv.erezeptabrechnungsdaten.1.2.0-4-2023
-#            validFrom: 2023-04-01
-#            validTill: 2023-06-30
-#    profiles:
-#      GKVSV_PR_TA7_Sammelrechnung_Bundle:
-#        validityDateSource: Bundle.entry.resource.where(meta.profile.contains('GKVSV_PR_TA7_Sammelrechnung_Composition')).date
-#      GKVSV_PR_TA7_Sammelrechnung_Composition:
-#        validityDateSource: date
-#      GKVSV_PR_TA7_Sammelrechnung_List: {}
+      GKVSV_PR_TA7_Rechnung: {}
+      GKVSV_PR_TA7_Sammelrechnung_Bundle:
+        validityDateSource: Bundle.entry.resource.where(meta.profile.contains('GKVSV_PR_TA7_Sammelrechnung_Composition')).date
+      GKVSV_PR_TA7_Sammelrechnung_Composition:
+        validityDateSource: date
+      GKVSV_PR_TA7_Sammelrechnung_List: {}
 
   kbv_erp:
     canonicalBase: https://fhir.kbv.de/StructureDefinition
-    defaultVersion: '1.4'
+    defaultVersion: "1.4"
     versions:
-      #1.0.1:
-      #  groups:
-      #    - packageGroupName: kbv.ita.erp.1.0.1
-      #      validFrom: 2021-07-01
-      #      validTill: 2022-01-31
-      #1.0.2:
-      #  groups:
-      #    - packageGroupName: kbv.ita.erp.1.0.2
-      #      validFrom: 2022-01-01
-      #      validTill: 2022-03-31
-      #    - packageGroupName: kbv.ita.erp.1.0.2-4-2022
-      #      validFrom: 2022-04-01
-      #      validTill: 2022-06-30
-      #    - packageGroupName: kbv.ita.erp.1.0.2-7-2022
-      #      validFrom: 2022-07-01
-      #      validTill: 2023-03-31
-      #    - packageGroupName: kbv.ita.erp.1.0.2-4-2023
-      #      validFrom: 2023-04-01
-      #      validTill: 2023-06-30
-      #    - packageGroupName: kbv.ita.erp.1.0.2-7-2023
-      #      validFrom: 2023-07-01
-      #      validTill: 2023-12-31
-      #1.1.0:
-      #  groups:
-      #    - packageGroupName: kbv.ita.erp.1.1.1
-      #      validFrom: 2023-07-01
-      #      validTill: 2023-12-31
-      #    - packageGroupName: kbv.ita.erp.1.1.2
-      #      validFrom: 2024-01-01
-      #      validTill: 2024-06-30
-      #    - packageGroupName: kbv.ita.erp.1.1.2-7-2024
-      #      validFrom: 2024-07-01
-      #      validTill: 2024-09-30
-      #    - packageGroupName: kbv.ita.erp.1.1.2-10-2024
-      #      validFrom: 2024-10-01
-      #      validTill: 2025-03-31
-      #    - packageGroupName: kbv.ita.erp.1.1.2-4-2025
-      #      validFrom: 2025-04-01
-      #      validTill: 2026-03-31
-      #'1.3':
-      #  groups:
-      #    - packageGroupName: kbv.ita.erp-1.3.2
-      #      validFrom: 2025-10-01
-      #      validTill: 2026-01-26
-      #    - packageGroupName: kbv.ita.erp-1.3.3
-      #      validFrom: 2026-01-27
-      #      validTill: 2026-06-30
-      #    - packageGroupName: kbv.ita.erp-1.3.3-7-2026
-      #      validFrom: 2026-07-01
-      #      validTill: 2026-09-30
-      #    - packageGroupName: kbv.ita.erp-1.3.3-10-2026
-      #      validFrom: 2026-10-01
-      #      validTill: 2027-01-14
-      '1.4':
+      "1.0":
         groups:
-          #- packageGroupName: kbv.ita.erp-1.4.3
-          #  validFrom: 2026-07-01
-          #  validTill: 2026-08-13
+          - packageGroupName: kbv.ita.erp.1.0.1
+            validFrom: 2021-07-01
+            validTill: 2022-01-31
+          - packageGroupName: kbv.ita.erp.1.0.2
+            validFrom: 2022-01-01
+            validTill: 2022-03-31
+          - packageGroupName: kbv.ita.erp.1.0.2-4-2022
+            validFrom: 2022-04-01
+            validTill: 2022-06-30
+          - packageGroupName: kbv.ita.erp.1.0.2-7-2022
+            validFrom: 2022-07-01
+            validTill: 2023-03-31
+          - packageGroupName: kbv.ita.erp.1.0.2-4-2023
+            validFrom: 2023-04-01
+            validTill: 2023-06-30
+          - packageGroupName: kbv.ita.erp.1.0.2-7-2023
+            validFrom: 2023-07-01
+            validTill: 2023-12-31
+      "1.1":
+        groups:
+          - packageGroupName: kbv.ita.erp.1.1.1
+            validFrom: 2023-07-01
+            validTill: 2023-12-31
+          - packageGroupName: kbv.ita.erp.1.1.2
+            validFrom: 2024-01-01
+            validTill: 2024-06-30
+          - packageGroupName: kbv.ita.erp.1.1.2-7-2024
+            validFrom: 2024-07-01
+            validTill: 2024-09-30
+          - packageGroupName: kbv.ita.erp.1.1.2-10-2024
+            validFrom: 2024-10-01
+            validTill: 2025-03-31
+          - packageGroupName: kbv.ita.erp.1.1.2-4-2025
+            validFrom: 2025-04-01
+            validTill: 2026-03-31
+      "1.3":
+        groups:
+          - packageGroupName: kbv.ita.erp.1.3.2
+            validFrom: 2025-10-01
+            validTill: 2026-01-26
+          - packageGroupName: kbv.ita.erp.1.3.3
+            validFrom: 2026-01-27
+            validTill: 2026-06-30
+          - packageGroupName: kbv.ita.erp.1.3.3-7-2026
+            validFrom: 2026-07-01
+            validTill: 2026-09-30
+          - packageGroupName: kbv.ita.erp.1.3.3-10-2026
+            validFrom: 2026-10-01
+            validTill: 2027-01-14
+      "1.4":
+        groups:
+          - packageGroupName: kbv.ita.erp.1.4.3
+            validFrom: 2026-07-01
+            validTill: 2026-08-13
           - packageGroupName: kbv.ita.erp.1.4.4
             validFrom: 2026-08-14
             validTill: 2026-09-30
@@ -1048,14 +904,14 @@ profileFamilies:
 
   kbv_evdga:
     canonicalBase: https://fhir.kbv.de/StructureDefinition
-    defaultVersion: '1.2'
+    defaultVersion: "1.2"
     versions:
-      #'1.1':
-      #  groups:
-      #    - packageGroupName: kbv.itv.evdga.1.1.0-4-2025
-      #      validFrom: 2025-04-01
-      #      validTill: 2026-03-31
-      '1.2':
+      "1.1":
+        groups:
+          - packageGroupName: kbv.itv.evdga.1.1.0-4-2025
+            validFrom: 2025-04-01
+            validTill: 2026-03-31
+      "1.2":
         groups:
           - packageGroupName: kbv.itv.evdga.1.2.1
             validFrom: 2025-10-01
@@ -1071,50 +927,50 @@ profileFamilies:
 
   erp_workflow:
     canonicalBase: https://gematik.de/fhir/erp/StructureDefinition
-    defaultVersion: '1.6'
+    defaultVersion: "1.6"
     versions:
-      #'1.2':
-      #  groups:
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2
-      #      validFrom: 2023-07-01
-      #      validTill: 2023-12-31
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-1-2024
-      #      validFrom: 2024-01-01
-      #      validTill: 2024-06-30
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-7-2024
-      #      validFrom: 2024-07-01
-      #      validTill: 2024-09-30
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-10-2024
-      #      validFrom: 2024-10-01
-      #      validTill: 2025-03-31
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-4-2025
-      #      validFrom: 2025-04-01
-      #      validTill: 2025-04-15
-      #'1.3':
-      #  groups:
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.3.1
-      #      validFrom: 2024-11-01
-      #      validTill: 2025-03-31
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.3.1-4-2025
-      #      validFrom: 2025-04-01
-      #      validTill: 2025-04-15
-      #'1.4':
-      #  groups:
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.4.3
-      #      validFrom: 2025-01-15
-      #      validTill: 2025-03-31
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.4.3-4-2025
-      #      validFrom: 2025-04-01
-      #      validTill: 2026-01-11
-      #'1.5':
-      #  groups:
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.5.2
-      #      validFrom: 2025-10-01
-      #      validTill: 2026-06-30
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.5.2-07-2026
-      #      validFrom: 2026-07-01
-      #      validTill: 2026-09-30
-      '1.6':
+      "1.2":
+        groups:
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2
+            validFrom: 2023-07-01
+            validTill: 2023-12-31
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-1-2024
+            validFrom: 2024-01-01
+            validTill: 2024-06-30
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-7-2024
+            validFrom: 2024-07-01
+            validTill: 2024-09-30
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-10-2024
+            validFrom: 2024-10-01
+            validTill: 2025-03-31
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-4-2025
+            validFrom: 2025-04-01
+            validTill: 2025-04-15
+      "1.3":
+        groups:
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.3.1
+            validFrom: 2024-11-01
+            validTill: 2025-03-31
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.3.1-4-2025
+            validFrom: 2025-04-01
+            validTill: 2025-04-15
+      "1.4":
+        groups:
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.4.3
+            validFrom: 2025-01-15
+            validTill: 2025-03-31
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.4.3-4-2025
+            validFrom: 2025-04-01
+            validTill: 2026-01-11
+      "1.5":
+        groups:
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.5.2
+            validFrom: 2025-10-01
+            validTill: 2026-06-30
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.5.2-07-2026
+            validFrom: 2026-07-01
+            validTill: 2026-09-30
+      "1.6":
         groups:
           - packageGroupName: de.gematik.erezept-workflow.r4.1.6.4
             validFrom: 2026-07-01
@@ -1136,96 +992,16 @@ profileFamilies:
         validityDateSource: date
       GEM_ERP_PR_Device: {}
       GEM_ERP_PR_Digest: {}
+      GEM_ERP_PR_Communication_DiGA: {}
       GEM_ERP_PR_MedicationDispense:
         validityDateSourceByVersion:
-          '1.2': whenHandedOver
-          '1.3': whenHandedOver
+          "1.2": whenHandedOver
+          "1.3": whenHandedOver
       GEM_ERP_PR_Task: {}
-
-#  erp_workflow_legacy_2:
-#    canonicalBase: https://gematik.de/fhir/erp/StructureDefinition
-#    versions:
-#      '1.2':
-#        groups:
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2
-#            validFrom: 2023-07-01
-#            validTill: 2023-12-31
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-1-2024
-#            validFrom: 2024-01-01
-#            validTill: 2024-06-30
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-7-2024
-#            validFrom: 2024-07-01
-#            validTill: 2024-09-30
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-10-2024
-#            validFrom: 2024-10-01
-#            validTill: 2025-03-31
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.2.2-4-2025
-#            validFrom: 2025-04-01
-#            validTill: 2025-04-15
-#      '1.3':
-#        groups:
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.3.1
-#            validFrom: 2024-11-01
-#            validTill: 2025-03-31
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.3.1-4-2025
-#            validFrom: 2025-04-01
-#            validTill: 2025-04-15
-#    profiles:
-#      GEM_ERP_PR_CloseOperationInputBundle:
-#        validityDateSourceByVersion:
-#          '1.2': Bundle.entry.resource.where(meta.profile.contains('GEM_ERP_PR_MedicationDispense')).first().whenHandedOver
-#          '1.3': Bundle.entry.resource.where(meta.profile.contains('GEM_ERP_PR_MedicationDispense')).first().whenHandedOver
-  
-  erp_workflow_legacy_3:
-    canonicalBase: https://gematik.de/fhir/erp/StructureDefinition
-    defaultVersion: '1.6'
-    versions:
-      #'1.5':
-      #  groups:
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.5.2
-      #      validFrom: 2025-10-01
-      #      validTill: 2026-06-30
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.5.2-07-2026
-      #      validFrom: 2026-07-01
-      #      validTill: 2026-09-30
-      '1.6':
-        groups:
-          - packageGroupName: de.gematik.erezept-workflow.r4.1.6.4
-            validFrom: 2026-07-01
-            validTill: 2026-09-30
-          - packageGroupName: de.gematik.erezept-workflow.r4.1.6.4-10-2026
-            validFrom: 2026-10-01
-    profiles:
-      GEM_ERP_PR_Communication_DiGA: {}
-
-  erp_workflow_legacy_4:
-    canonicalBase: https://gematik.de/fhir/erp/StructureDefinition
-    defaultVersion: '1.6'
-    versions:
-      #s'1.4':
-      #  groups:
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.4.3
-      #      validFrom: 2025-01-15
-      #      validTill: 2025-03-31
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.4.3-4-2025
-      #      validFrom: 2025-04-01
-      #      validTill: 2026-01-11
-      #'1.5':
-      #  groups:
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.5.2
-      #      validFrom: 2025-10-01
-      #      validTill: 2026-06-30
-      #    - packageGroupName: de.gematik.erezept-workflow.r4.1.5.2-07-2026
-      #      validFrom: 2026-07-01
-      #      validTill: 2026-09-30
-      '1.6':
-        groups:
-          - packageGroupName: de.gematik.erezept-workflow.r4.1.6.4
-            validFrom: 2026-07-01
-            validTill: 2026-09-30
-          - packageGroupName: de.gematik.erezept-workflow.r4.1.6.4-10-2026
-            validFrom: 2026-10-01
-    profiles:
+      GEM_ERP_PR_CloseOperationInputBundle:
+        validityDateSourceByVersion:
+          "1.2": Bundle.entry.resource.where(meta.profile.contains('GEM_ERP_PR_MedicationDispense')).first().whenHandedOver
+          "1.3": Bundle.entry.resource.where(meta.profile.contains('GEM_ERP_PR_MedicationDispense')).first().whenHandedOver
       GEM_ERP_PR_MedicationDispense_DiGA: {}
       GEM_ERP_PR_Bundle_OP_Accept: {}
       GEM_ERP_PR_Medication: {}
@@ -1235,178 +1011,82 @@ profileFamilies:
       GEM_ERP_PR_PAR_DispenseOperation_Input:
         validityDateSource: parameter.part.resource.whenHandedOver.aggregate(iif($total > $this, $total, $this))
       GEM_ERP_PR_PAR_CreateOperation_Input: {}
+      GEM_ERP_PR_PAR_ActivateOperation_Input: {}
 
-#  erp_workflow_legacy_5:
-#    canonicalBase: https://gematik.de/fhir/erp/StructureDefinition
-#    versions:
-#      '1.4':
-#        groups:
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.4.3
-#            validFrom: 2025-01-15
-#            validTill: 2025-03-31
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.4.3-4-2025
-#            validFrom: 2025-04-01
-#            validTill: 2026-01-11
-#    profiles:
-#      GEM_ERP_PR_PAR_ActivateOperation_Input: {}
+  erp_workflow_legacy:
+    canonicalBase: https://gematik.de/fhir/StructureDefinition
+    defaultVersion: "1.0.3"
+    versions:
+      "1.0.3":
+        groups:
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.0.3-1
+            validFrom: 2021-07-01
+            validTill: 2021-12-31
+      "1.1.1":
+        groups:
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1
+            validFrom: 2022-01-01
+            validTill: 2022-03-31
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-4-2022
+            validFrom: 2022-04-01
+            validTill: 2022-06-30
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-7-2022
+            validFrom: 2022-07-01
+            validTill: 2023-03-31
+          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-4-2023
+            validFrom: 2023-04-01
+            validTill: 2023-06-30
+    profiles:
+      ErxAcceptOperationOutParameters: {}
+      ErxAuditEvent: {}
+      ErxBinary: {}
+      ErxCommunicationDispReq: {}
+      ErxCommunicationInfoReq: {}
+      ErxCommunicationReply: {}
+      ErxCommunicationRepresentative: {}
+      ErxComposition: {}
+      ErxDevice: {}
+      ErxOrganization: {}
+      ErxTask: {}
+      ErxChargeItem: {}
+      ErxConsent: {}
+      ErxMedicationDispense:
+        validityDateSourceByVersion:
+          1.0.3: whenHandedOver
+          1.1.1: whenHandedOver
+      ErxReceipt:
+        validityDateSourceByVersion:
+          1.0.3: Bundle.entry.resource.where(meta.profile.contains('ErxComposition')).date
+          1.1.1: Bundle.entry.resource.where(meta.profile.contains('ErxComposition')).date
 
-#  erp_patientenrechnung:
-#    canonicalBase: https://gematik.de/fhir/erpchrg/StructureDefinition
-#    defaultVersion: '1.1'
-#    versions:
-#      '1.0':
-#        groups:
-#          - packageGroupName: de.gematik.erezept-patientenrechnung.r4.1.0.1
-#            validFrom: 2023-07-01
-#            validTill: 2023-12-31
-#          - packageGroupName: de.gematik.erezept-patientenrechnung.r4.1.0.2-1-2024
-#            validFrom: 2024-01-01
-#            validTill: 2024-06-30
-#          - packageGroupName: de.gematik.erezept-patientenrechnung.r4.1.0.3-7-2024
-#            validFrom: 2024-07-01
-#            validTill: 2025-01-14
-#          - packageGroupName: de.gematik.erezept-patientenrechnung.r4.1.0.4-1-2025
-#            validFrom: 2025-01-15
-#            validTill: 2026-01-11
-#      '1.1':
-#        groups:
-#          - packageGroupName: de.gematik.erezept-patientenrechnung.r4.1.1.0
-#            validFrom: 2025-10-01
-#    profiles:
-#      GEM_ERPCHRG_PR_ChargeItem:
-#        validityDateSource: enteredDate
-#      GEM_ERPCHRG_PR_Communication_ChargChangeReply: {}
-#      GEM_ERPCHRG_PR_Communication_ChargChangeReq: {}
-#      GEM_ERPCHRG_PR_Consent:
-#        validityDateSourceByVersion:
-#          '1.0': dateTime
-#          
-#  erp_patientenrechnung_legacy_2:
-#    canonicalBase: https://gematik.de/fhir/erpchrg/StructureDefinition
-#    defaultVersion: '1.1'
-#    versions:
-#      '1.1':
-#        groups:
-#          - packageGroupName: de.gematik.erezept-patientenrechnung.r4.1.1.0
-#            validFrom: 2025-10-01
-#    profiles:
-#      GEM_ERPCHRG_PR_PAR_Patch_ChargeItem_Input: {}
-
-#  legacy_dav_abgabadaten:
-#    canonicalBase: http://fhir.abda.de/eRezeptAbgabadaten/StructureDefinition
-#    versions:
-#      1.0.3:
-#        groups:
-#          - packageGroupName: de.abda.erezeptabgabedaten.1.0.3
-#            validFrom: 2021-07-01
-#            validTill: 2022-01-31
-#    profiles:
-#      DAV-PR-ERP-Abgabeinformationen: {}
-
-#  legacy_gematik_base:
-#    canonicalBase: https://gematik.de/fhir/StructureDefinition
-#    versions:
-#      1.0.3-1:
-#        groups:
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.0.3-1
-#            validFrom: 2021-07-01
-#            validTill: 2021-12-31
-#      1.1.1:
-#        groups:
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1
-#            validFrom: 2022-01-01
-#            validTill: 2022-03-31
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-4-2022
-#            validFrom: 2022-04-01
-#            validTill: 2022-06-30
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-7-2022
-#            validFrom: 2022-07-01
-#            validTill: 2023-03-31
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-4-2023
-#            validFrom: 2023-04-01
-#            validTill: 2023-06-30
-#    profiles:
-#      ErxAcceptOperationOutParameters: {}
-#      ErxAuditEvent: {}
-#      ErxBinary: {}
-#      ErxCommunicationDispReq: {}
-#      ErxCommunicationInfoReq: {}
-#      ErxCommunicationReply: {}
-#      ErxCommunicationRepresentative: {}
-#      ErxComposition: {}
-#      ErxDevice: {}
-#      ErxOrganization: {}
-#      ErxTask: {}
-
-#  legacy_gematik_base_2:
-#    canonicalBase: https://gematik.de/fhir/StructureDefinition
-#    versions:
-#      1.1.0:
-#        groups:
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.0.3-1
-#            validFrom: 2021-07-01
-#            validTill: 2021-12-31
-#      1.1.1:
-#        groups:
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1
-#            validFrom: 2022-01-01
-#            validTill: 2022-03-31
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-4-2022
-#            validFrom: 2022-04-01
-#            validTill: 2022-06-30
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-7-2022
-#            validFrom: 2022-07-01
-#            validTill: 2023-03-31
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-4-2023
-#            validFrom: 2023-04-01
-#            validTill: 2023-06-30
-#    profiles:
-#      ErxChargeItem: {}
-#      ErxConsent: {}
-
-#  legacy_gematik_base_3:
-#    canonicalBase: https://gematik.de/fhir/StructureDefinition
-#    versions:
-#      0.0.0:
-#        groups:
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.0.3-1
-#            validFrom: 2021-07-01
-#            validTill: 2021-12-31
-#      1.0.3:
-#        groups:
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.0.3-1
-#            validFrom: 2021-07-01
-#            validTill: 2021-12-31
-#      1.0.3-1:
-#        groups:
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.0.3-1
-#            validFrom: 2021-07-01
-#            validTill: 2021-12-31
-#      1.1.1:
-#        groups:
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1
-#            validFrom: 2022-01-01
-#            validTill: 2022-03-31
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-4-2022
-#            validFrom: 2022-04-01
-#            validTill: 2022-06-30
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-7-2022
-#            validFrom: 2022-07-01
-#            validTill: 2023-03-31
-#          - packageGroupName: de.gematik.erezept-workflow.r4.1.1.1-4-2023
-#            validFrom: 2023-04-01
-#            validTill: 2023-06-30
-#    profiles:
-#      ErxMedicationDispense:
-#        validityDateSourceByVersion:
-#          0.0.0: whenHandedOver
-#          1.0.3: whenHandedOver
-#          1.0.3-1: whenHandedOver
-#          1.1.1: whenHandedOver
-#      ErxReceipt:
-#        validityDateSourceByVersion:
-#          0.0.0: Bundle.entry.resource.where(meta.profile.contains('ErxComposition')).date
-#          1.0.3: Bundle.entry.resource.where(meta.profile.contains('ErxComposition')).date
-#          1.0.3-1: Bundle.entry.resource.where(meta.profile.contains('ErxComposition')).date
-#          1.1.1: Bundle.entry.resource.where(meta.profile.contains('ErxComposition')).date
-#
+  erp_patientenrechnung:
+    canonicalBase: https://gematik.de/fhir/erpchrg/StructureDefinition
+    defaultVersion: "1.1"
+    versions:
+      "1.0":
+        groups:
+          - packageGroupName: de.gematik.erezept-patientenrechnung.r4.1.0.1
+            validFrom: 2023-07-01
+            validTill: 2023-12-31
+          - packageGroupName: de.gematik.erezept-patientenrechnung.r4.1.0.2-1-2024
+            validFrom: 2024-01-01
+            validTill: 2024-06-30
+          - packageGroupName: de.gematik.erezept-patientenrechnung.r4.1.0.3-7-2024
+            validFrom: 2024-07-01
+            validTill: 2025-01-14
+          - packageGroupName: de.gematik.erezept-patientenrechnung.r4.1.0.4-1-2025
+            validFrom: 2025-01-15
+            validTill: 2026-01-11
+      "1.1":
+        groups:
+          - packageGroupName: de.gematik.erezept-patientenrechnung.r4.1.1.0
+            validFrom: 2025-10-01
+    profiles:
+      GEM_ERPCHRG_PR_PAR_Patch_ChargeItem_Input: {}
+      GEM_ERPCHRG_PR_ChargeItem:
+        validityDateSource: enteredDate
+      GEM_ERPCHRG_PR_Communication_ChargChangeReply: {}
+      GEM_ERPCHRG_PR_Communication_ChargChangeReq: {}
+      GEM_ERPCHRG_PR_Consent:
+        validityDateSourceByVersion:
+          '1.0': dateTime
