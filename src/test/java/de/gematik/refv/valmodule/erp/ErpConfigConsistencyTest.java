@@ -47,7 +47,8 @@ class ErpConfigConsistencyTest {
   static void loadConfig() throws Exception {
     final var moduleConfigImporter = new ModuleConfigImporter(YAMLMapperProvider.getMapper());
     final var modulePath = Path.of("src/main/resources/");
-    try (var is = new FileInputStream(modulePath.resolve("META-INF", "config.yaml").toFile())) {
+    try (var is =
+        new FileInputStream(modulePath.resolve("META-INF").resolve("config.yaml").toFile())) {
       final var moduleConfig = moduleConfigImporter.importFromStream(is);
       Assertions.assertTrue(moduleConfig.isPresent());
       config = moduleConfig.get();

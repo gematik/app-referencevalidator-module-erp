@@ -52,7 +52,7 @@ See the [Release Notes](ReleaseNotes.md) file for information about changes.
 
 In order to build the Validation Module, you need the following tools and frameworks:
 
-* Java JDK 25 or later
+* Java JDK 21 or later
 * Apache Maven 3.9+
 * gematik Reference Validator 3.0.0+ (automatically downloaded through Maven)
 

@@ -109,7 +109,8 @@ public final class ValidatorSetup {
   public static ValidationModule getValidationModule() throws Exception {
     final var moduleConfigImporter = new ModuleConfigImporter(YAMLMapperProvider.getMapper());
     final var modulePath = Path.of("src/main/resources/");
-    try (var is = new FileInputStream(modulePath.resolve("META-INF", "config.yaml").toFile())) {
+    try (var is =
+        new FileInputStream(modulePath.resolve("META-INF").resolve("config.yaml").toFile())) {
       final var moduleConfig = moduleConfigImporter.importFromStream(is);
       if (moduleConfig.isEmpty()) {
         throw new InitializationException("Failed to parse the module configuration from file");
@@ -135,7 +136,7 @@ public final class ValidatorSetup {
       }
 
       throw new ParsingException(filePath + " has an unsupported file type: " + contentType);
-    } catch (IOException _) {
+    } catch (IOException ignored) {
       throw new ParsingException("Could not detect the type of file");
     }
   }

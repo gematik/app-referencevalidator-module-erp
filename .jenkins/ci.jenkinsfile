@@ -12,6 +12,6 @@ pipelineMultibranchMavenCi(
   ENABLE_OSPO_CHECKS        : true,
   ENABLE_BUILD_DOCKER_IMAGE : false,
   ENABLE_PUSH_TO_NEXUS      : true,
-  JAVA_VERSION              : 25,
+  JAVA_VERSION              : 21,
   JENKINS_AGENT             : 'k8-backend-medium'
 )
